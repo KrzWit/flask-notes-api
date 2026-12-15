@@ -1,0 +1,51 @@
+# Requests for the VS Code "REST Client" extension or JetBrains HTTP Client.
+# Start the API first: `make up` (Docker, :8000) or `make run` (:5000).
+
+@baseUrl = http://localhost:8000
+
+### Health check
+GET {{baseUrl}}/health
+
+### Create a note
+# @name create
+POST {{baseUrl}}/notes
+Content-Type: application/json
+
+{
+  "title": "First note",
+  "content": "Hello from requests.http"
+}
+
+### Get the created note
+GET {{baseUrl}}/notes/{{create.response.body.id}}
+
+### List: search, sort and paginate
+GET {{baseUrl}}/notes?q=hello&sort=title&order=asc&page=1&page_size=10
+
+### Partially update
+PATCH {{baseUrl}}/notes/{{create.response.body.id}}
+Content-Type: application/json
+
+{
+  "content": "Updated content"
+}
+
+### Replace
+PUT {{baseUrl}}/notes/{{create.response.body.id}}
+Content-Type: application/json
+
+{
+  "title": "Replaced title",
+  "content": "Replaced content"
+}
+
+### Validation error (422)
+POST {{baseUrl}}/notes
+Content-Type: application/json
+
+{
+  "title": ""
+}
+
+### Delete
+DELETE {{baseUrl}}/notes/{{create.response.body.id}}

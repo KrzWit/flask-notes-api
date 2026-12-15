@@ -1,0 +1,14 @@
+services:
+  api:
+    build: .
+    image: flask-notes-api:local
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      LOG_LEVEL: info
+    volumes:
+      - notes-data:/data
+    restart: unless-stopped
+
+volumes:
+  notes-data:
